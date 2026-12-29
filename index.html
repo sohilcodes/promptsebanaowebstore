@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0B0D10" />
+  <meta name="description" content="Prompt Se Banao Web Store — Curated AI Apps, No-Code Tools & Smart Utilities." />
+  <title>Prompt Se Banao Web Store</title>
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --card: #141820;
+      --card-hover: #191F2A;
+      --border: rgba(255, 255, 255, 0.08);
+      --border-cyan: rgba(0, 240, 255, 0.45);
+      --cyan: #00F0FF;
+      --gold: #FFB800;
+      --green: #00E676;
+      --text: #F2F5F9;
+      --muted: #8E98A8;
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background:
+        radial-gradient(circle at 12% -10%, rgba(0, 240, 255, 0.10), transparent 36%),
+        radial-gradient(circle at 88% 0%, rgba(255, 184, 0, 0.08), transparent 32%),
+        var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      line-height: 1.5;
+      min-height: 100vh;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Glassmorphic Sticky Header */
+    .header {
+      position: sticky;
+      top: 0;
+      z-index: 40;
+      background: rgba(11, 13, 16, 0.78);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      text-decoration: none;
+      color: var(--text);
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 11px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.18), rgba(0, 230, 118, 0.14));
+      border: 1px solid rgba(0, 240, 255, 0.45);
+      display: grid;
+      place-items: center;
+      font-weight: 800;
+      font-size: 14px;
+      color: var(--cyan);
+      box-shadow: 0 0 18px rgba(0, 240, 255, 0.18);
+    }
+
+    .brand-title {
+      font-size: 16px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-sub {
+      font-size: 11px;
+      color: var(--muted);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .live-dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 50%;
+      background: var(--green);
+      box-shadow: 0 0 8px var(--green);
+      display: inline-block;
+    }
+
+    .search-wrap {
+      flex: 1 1 260px;
+      max-width: 420px;
+      position: relative;
+    }
+
+    .search-input {
+      width: 100%;
+      background: rgba(20, 24, 32, 0.9);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 10px 16px 10px 38px;
+      color: var(--text);
+      font-size: 14px;
+      outline: none;
+      transition: border-color 0.2s, box-shadow 0.2s;
+    }
+
+    .search-input:focus {
+      border-color: var(--cyan);
+      box-shadow: 0 0 0 3px rgba(0, 240, 255, 0.14);
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 14px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--muted);
+      font-size: 14px;
+      pointer-events: none;
+    }
+
+    /* Main Layout */
+    .container {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 20px 16px 64px;
+    }
+
+    .hero {
+      background: linear-gradient(135deg, #141820 0%, #10151E 100%);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 22px 20px;
+      margin-bottom: 20px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero::after {
+      content: "";
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle at 90% 20%, rgba(0, 240, 255, 0.12), transparent 45%);
+      pointer-events: none;
+    }
+
+    .hero h1 {
+      font-size: clamp(20px, 4vw, 28px);
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      margin-bottom: 4px;
+    }
+
+    .hero h1 span { color: var(--cyan); }
+
+    .hero p {
+      font-size: 13.5px;
+      color: var(--muted);
+      max-width: 560px;
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 10px;
+      z-index: 1;
+    }
+
+    .stat-pill {
+      background: rgba(11, 13, 16, 0.75);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 8px 14px;
+      text-align: center;
+      min-width: 86px;
+    }
+
+    .stat-pill strong {
+      display: block;
+      font-size: 16px;
+      color: var(--cyan);
+    }
+
+    .stat-pill span {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    /* Controls Bar */
+    .controls {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+      flex-wrap: wrap;
+    }
+
+    .chips {
+      display: flex;
+      gap: 8px;
+      overflow-x: auto;
+      padding-bottom: 4px;
+      scrollbar-width: none;
+    }
+    .chips::-webkit-scrollbar { display: none; }
+
+    .chip {
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      padding: 7px 14px;
+      border-radius: 999px;
+      font-size: 12.5px;
+      font-weight: 600;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: all 0.18s ease;
+    }
+
+    .chip:hover { color: var(--text); border-color: rgba(255, 255, 255, 0.22); }
+    .chip.active {
+      background: rgba(0, 240, 255, 0.14);
+      border-color: var(--cyan);
+      color: var(--cyan);
+    }
+
+    .sort-select {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 7px 12px;
+      font-size: 12.5px;
+      outline: none;
+      cursor: pointer;
+    }
+
+    /* App Grid */
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(290px, 1fr));
+      gap: 14px;
+    }
+
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      cursor: pointer;
+      transition: transform 0.18s ease, border-color 0.2s ease, background 0.2s ease;
+      position: relative;
+    }
+
+    .card:hover {
+      transform: translateY(-3px);
+      border-color: var(--border-cyan);
+      background: var(--card-hover);
+    }
+
+    .card:active { transform: scale(0.985); }
+
+    .card-top {
+      display: flex;
+      gap: 13px;
+      align-items: center;
+    }
+
+    .app-icon {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      object-fit: cover;
+      background: #0B0D10;
+      border: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+
+    .app-fallback {
+      width: 56px;
+      height: 56px;
+      border-radius: 14px;
+      background: linear-gradient(135deg, rgba(0, 240, 255, 0.2), rgba(255, 184, 0, 0.2));
+      border: 1px solid rgba(0, 240, 255, 0.35);
+      display: grid;
+      place-items: center;
+      font-size: 20px;
+      font-weight: 800;
+      color: var(--cyan);
+      flex-shrink: 0;
+    }
+
+    .card-meta { min-width: 0; flex: 1; }
+
+    .app-name {
+      font-size: 15.5px;
+      font-weight: 700;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .app-dev {
+      font-size: 12px;
+      color: var(--muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .badges {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 5px;
+    }
+
+    .badge {
+      font-size: 10.5px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      letter-spacing: 0.02em;
+    }
+
+    .badge-rating { background: rgba(255, 184, 0, 0.14); color: var(--gold); }
+    .badge-free { background: rgba(0, 230, 118, 0.14); color: var(--green); }
+    .badge-cat { background: rgba(255, 255, 255, 0.07); color: var(--muted); }
+    .badge-featured { background: rgba(0, 240, 255, 0.16); color: var(--cyan); }
+
+    .card-summary {
+      font-size: 13px;
+      color: #B7C1D1;
+      display: -webkit-box;
+      -webkit-line-clamp: 2;
+      -webkit-box-orient: vertical;
+      overflow: hidden;
+      min-height: 39px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-top: auto;
+      padding-top: 8px;
+      border-top: 1px solid rgba(255, 255, 255, 0.05);
+    }
+
+    .installs { font-size: 11.5px; color: var(--muted); }
+
+    .btn-get {
+      background: var(--cyan);
+      color: #061015;
+      border: none;
+      border-radius: 999px;
+      padding: 7px 16px;
+      font-size: 12.5px;
+      font-weight: 800;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform 0.15s ease, box-shadow 0.2s ease;
+    }
+
+    .btn-get:hover {
+      box-shadow: 0 0 16px rgba(0, 240, 255, 0.45);
+      transform: scale(1.03);
+    }
+
+    /* Empty / Skeleton */
+    .state-box {
+      grid-column: 1 / -1;
+      background: var(--card);
+      border: 1px dashed var(--border);
+      border-radius: var(--radius);
+      padding: 44px 20px;
+      text-align: center;
+      color: var(--muted);
+    }
+
+    .skeleton {
+      height: 185px;
+      border-radius: var(--radius);
+      background: linear-gradient(90deg, #141820 25%, #1B212C 50%, #141820 75%);
+      background-size: 200% 100%;
+      animation: shimmer 1.3s infinite linear;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Modal / Bottom Sheet */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(5, 7, 10, 0.78);
+      backdrop-filter: blur(8px);
+      display: none;
+      align-items: flex-end;
+      justify-content: center;
+      z-index: 80;
+      padding: 12px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    @media (min-width: 640px) {
+      .modal-backdrop { align-items: center; }
+    }
+
+    .modal {
+      width: 100%;
+      max-width: 560px;
+      max-height: 88vh;
+      overflow-y: auto;
+      background: #141820;
+      border: 1px solid rgba(0, 240, 255, 0.25);
+      border-radius: 22px;
+      padding: 20px;
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.65);
+    }
+
+    .modal-head {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 14px;
+    }
+
+    .modal-close {
+      margin-left: auto;
+      background: rgba(255, 255, 255, 0.08);
+      border: none;
+      color: var(--text);
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      font-size: 18px;
+      cursor: pointer;
+    }
+
+    .screens {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      margin: 14px 0;
+      padding-bottom: 4px;
+    }
+
+    .screens img {
+      height: 180px;
+      border-radius: 12px;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .modal-desc {
+      font-size: 13.5px;
+      color: #C5CEDC;
+      white-space: pre-line;
+      margin-bottom: 18px;
+    }
+
+    .modal-actions {
+      display: flex;
+      gap: 10px;
+    }
+
+    .modal-actions .btn-get {
+      flex: 1;
+      text-align: center;
+      padding: 11px 18px;
+      font-size: 14px;
+    }
+
+    .btn-share {
+      background: rgba(255, 255, 255, 0.07);
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 11px 16px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    footer {
+      text-align: center;
+      color: var(--muted);
+      font-size: 12px;
+      padding: 24px 16px 36px;
+      border-top: 1px solid var(--border);
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <div class="header-inner">
+      <a href="./" class="brand">
+        <div class="brand-icon">&lt;/&gt;</div>
+        <div>
+          <div class="brand-title">Prompt Se Banao Web Store</div>
+          <div class="brand-sub"><span class="live-dot"></span> Curated AI Apps &amp; Smart Tools</div>
+        </div>
+      </a>
+      <div class="search-wrap">
+        <span class="search-icon">&#128269;</span>
+        <input id="searchInput" class="search-input" type="search" placeholder="Search AI apps, tools, categories..." autocomplete="off" />
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="hero">
+      <div>
+        <h1>Discover Next-Gen <span>AI Apps</span></h1>
+        <p>Handpicked Android &amp; Web AI tools curated by Prompt Se Banao. Fast, verified links with live store updates.</p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill">
+          <strong id="totalCount">0</strong>
+          <span>Live Apps</span>
+        </div>
+        <div class="stat-pill">
+          <strong id="catCount" style="color: var(--green);">0</strong>
+          <span>Categories</span>
+        </div>
+      </div>
+    </section>
+
+    <div class="controls">
+      <div id="categoryChips" class="chips"></div>
+      <select id="sortSelect" class="sort-select" aria-label="Sort apps">
+        <option value="featured">Featured First</option>
+        <option value="newest">Newest</option>
+        <option value="rating">Top Rated</option>
+        <option value="az">Name (A-Z)</option>
+      </select>
+    </div>
+
+    <section id="appGrid" class="grid" aria-live="polite">
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+      <div class="skeleton"></div>
+    </section>
+  </main>
+
+  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="modal" id="modalContent"></div>
+  </div>
+
+  <footer>
+    &copy; <span id="year"></span> Prompt Se Banao Web Store &middot; Powered by GitHub &amp; Vercel
+  </footer>
+
+  <script>
+    const state = {
+      apps: [],
+      category: 'All',
+      query: '',
+      sort: 'featured'
+    };
+
+    const grid = document.getElementById('appGrid');
+    const chipsEl = document.getElementById('categoryChips');
+    const searchInput = document.getElementById('searchInput');
+    const sortSelect = document.getElementById('sortSelect');
+    const modalBackdrop = document.getElementById('modalBackdrop');
+    const modalContent = document.getElementById('modalContent');
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#39;');
+    }
+
+    function safeUrl(url) {
+      try {
+        const u = new URL(url);
+        return (u.protocol === 'https:' || u.protocol === 'http:') ? u.href : '#';
+      } catch {
+        return '#';
+      }
+    }
+
+    function renderIcon(app) {
+      const initial = esc((app.name || 'A').charAt(0).toUpperCase());
+      if (app.icon && safeUrl(app.icon) !== '#') {
+        return `<img class="app-icon" src="${esc(safeUrl(app.icon))}" alt="${esc(app.name)}" loading="lazy" onerror="this.outerHTML='<div class=\\'app-fallback\\'>${initial}</div>'" />`;
+      }
+      return `<div class="app-fallback">${initial}</div>`;
+    }
+
+    function renderCategories() {
+      const cats = ['All', ...new Set(state.apps.map((a) => a.category || 'AI Tools'))];
+      document.getElementById('totalCount').textContent = state.apps.length;
+      document.getElementById('catCount').textContent = Math.max(0, cats.length - 1);
+
+      chipsEl.innerHTML = cats
+        .map((cat) => `<button class="chip ${state.category === cat ? 'active' : ''}" data-cat="${esc(cat)}">${esc(cat)}</button>`)
+        .join('');
+    }
+
+    function getFilteredApps() {
+      const q = state.query.toLowerCase().trim();
+      let list = state.apps.filter((app) => {
+        const matchCat = state.category === 'All' || (app.category || 'AI Tools') === state.category;
+        const hay = `${app.name} ${app.developer} ${app.category} ${app.summary} ${app.platform}`.toLowerCase();
+        return matchCat && (!q || hay.includes(q));
+      });
+
+      if (state.sort === 'featured') {
+        list.sort((a, b) => Number(Boolean(b.featured)) - Number(Boolean(a.featured)));
+      } else if (state.sort === 'rating') {
+        list.sort((a, b) => parseFloat(b.rating || 0) - parseFloat(a.rating || 0));
+      } else if (state.sort === 'az') {
+        list.sort((a, b) => (a.name || '').localeCompare(b.name || ''));
+      } else if (state.sort === 'newest') {
+        list.sort((a, b) => new Date(b.updatedAt || 0) - new Date(a.updatedAt || 0));
+      }
+      return list;
+    }
+
+    function renderApps() {
+      const list = getFilteredApps();
+      if (!list.length) {
+        grid.innerHTML = `
+          <div class="state-box">
+            <h3 style="color:var(--text); margin-bottom:6px;">No apps found</h3>
+            <p>${state.apps.length === 0 ? 'Store is ready! Publish your first app from the Admin Panel.' : 'Try another search keyword or category.'}</p>
+          </div>`;
+        return;
+      }
+
+      grid.innerHTML = list.map((app) => `
+        <article class="card" data-id="${esc(app.id)}">
+          <div class="card-top">
+            ${renderIcon(app)}
+            <div class="card-meta">
+              <div class="app-name">${esc(app.name)}</div>
+              <div class="app-dev">${esc(app.developer || 'Prompt Se Banao')}</div>
+              <div class="badges">
+                ${app.featured ? '<span class="badge badge-featured">FEATURED</span>' : ''}
+                <span class="badge badge-rating">&#9733; ${esc(app.rating || '4.8')}</span>
+                <span class="badge badge-free">${esc(app.badge || app.price || 'FREE')}</span>
+                <span class="badge badge-cat">${esc(app.category || 'AI Tools')}</span>
+              </div>
+            </div>
+          </div>
+          <p class="card-summary">${esc(app.summary || app.description || 'Tap to view details and install.')}</p>
+          <div class="card-footer">
+            <span class="installs">${esc(app.platform || 'Android')} &middot; ${esc(app.installs || 'Live')}</span>
+            <a class="btn-get" href="${esc(safeUrl(app.downloadUrl))}" target="_blank" rel="noopener noreferrer" onclick="event.stopPropagation()">Get App</a>
+          </div>
+        </article>
+      `).join('');
+    }
+
+    function openModal(app) {
+      const shots = Array.isArray(app.screenshots) && app.screenshots.length
+        ? `<div class="screens">${app.screenshots.map((s) => `<img src="${esc(safeUrl(s))}" alt="Screenshot" loading="lazy" />`).join('')}</div>`
+        : '';
+
+      modalContent.innerHTML = `
+        <div class="modal-head">
+          ${renderIcon(app)}
+          <div style="min-width:0;">
+            <h2 style="font-size:18px; line-height:1.25;">${esc(app.name)}</h2>
+            <div style="font-size:12.5px; color:var(--muted);">${esc(app.developer || 'Prompt Se Banao')} &middot; ${esc(app.platform || 'Android')}</div>
+            <div class="badges" style="margin-top:6px;">
+              <span class="badge badge-rating">&#9733; ${esc(app.rating || '4.8')}</span>
+              <span class="badge badge-free">${esc(app.badge || 'FREE')}</span>
+              <span class="badge badge-cat">${esc(app.installs || 'Live')}</span>
+            </div>
+          </div>
+          <button class="modal-close" id="closeModalBtn" aria-label="Close">&times;</button>
+        </div>
+        ${shots}
+        <p class="modal-desc">${esc(app.description || app.summary || 'No description provided.')}</p>
+        <div class="modal-actions">
+          <a class="btn-get" href="${esc(safeUrl(app.downloadUrl))}" target="_blank" rel="noopener noreferrer">Open / Install App</a>
+          <button class="btn-share" id="shareAppBtn" type="button">Share</button>
+        </div>
+      `;
+
+      modalBackdrop.classList.add('open');
+      modalBackdrop.setAttribute('aria-hidden', 'false');
+
+      document.getElementById('closeModalBtn').onclick = closeModal;
+      document.getElementById('shareAppBtn').onclick = async () => {
+        const shareData = { title: app.name, text: `Check out ${app.name} on Prompt Se Banao Web Store`, url: safeUrl(app.downloadUrl) };
+        if (navigator.share) {
+          try { await navigator.share(shareData); } catch {}
+        } else if (navigator.clipboard) {
+          await navigator.clipboard.writeText(shareData.url);
+          document.getElementById('shareAppBtn').textContent = 'Copied!';
+        }
+      };
+    }
+
+    function closeModal() {
+      modalBackdrop.classList.remove('open');
+      modalBackdrop.setAttribute('aria-hidden', 'true');
+    }
+
+    chipsEl.addEventListener('click', (e) => {
+      const btn = e.target.closest('.chip');
+      if (!btn) return;
+      state.category = btn.dataset.cat;
+      renderCategories();
+      renderApps();
+    });
+
+    grid.addEventListener('click', (e) => {
+      const card = e.target.closest('.card');
+      if (!card) return;
+      const app = state.apps.find((a) => a.id === card.dataset.id);
+      if (app) openModal(app);
+    });
+
+    modalBackdrop.addEventListener('click', (e) => {
+      if (e.target === modalBackdrop) closeModal();
+    });
+
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeModal();
+    });
+
+    searchInput.addEventListener('input', (e) => {
+      state.query = e.target.value;
+      renderApps();
+    });
+
+    sortSelect.addEventListener('change', (e) => {
+      state.sort = e.target.value;
+      renderApps();
+    });
+
+    async function loadStore() {
+      try {
+        const resp = await fetch(`./apps.json?t=${Date.now()}`, { cache: 'no-store' });
+        if (!resp.ok) throw new Error('Unable to load apps.json');
+        const data = await resp.json();
+        state.apps = Array.isArray(data) ? data : [];
+        renderCategories();
+        renderApps();
+      } catch (err) {
+        grid.innerHTML = `<div class="state-box"><h3 style="color:var(--gold);">Could not load store data</h3><p>${esc(err.message)}</p></div>`;
+      }
+    }
+
+    loadStore();
+  </script>
+</body>
+</html>
