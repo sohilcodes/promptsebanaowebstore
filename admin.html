@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="robots" content="noindex, nofollow, noarchive" />
+  <meta name="theme-color" content="#0B0D10" />
+  <title>Admin Panel — Prompt Se Banao Web Store</title>
+  <style>
+    :root {
+      --bg: #0B0D10;
+      --card: #141820;
+      --border: rgba(255, 255, 255, 0.09);
+      --cyan: #00F0FF;
+      --gold: #FFB800;
+      --green: #00E676;
+      --danger: #FF4D6A;
+      --text: #F2F5F9;
+      --muted: #8E98A8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, sans-serif;
+      min-height: 100vh;
+      line-height: 1.5;
+    }
+
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      background: rgba(11, 13, 16, 0.85);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+      padding: 14px 16px;
+    }
+
+    .topbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .title { font-size: 16px; font-weight: 800; }
+    .title span { color: var(--cyan); }
+
+    .container {
+      max-width: 1060px;
+      margin: 0 auto;
+      padding: 20px 16px 60px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      padding: 18px;
+      margin-bottom: 18px;
+    }
+
+    .panel h2 {
+      font-size: 15px;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .login-box {
+      max-width: 420px;
+      margin: 72px auto;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+
+    input, textarea, select {
+      width: 100%;
+      background: #0B0D10;
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      color: var(--text);
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.2s;
+    }
+
+    input:focus, textarea:focus, select:focus {
+      border-color: var(--cyan);
+    }
+
+    textarea { resize: vertical; min-height: 78px; }
+
+    .grid-2 {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .row { display: flex; gap: 10px; align-items: center; flex-wrap: wrap; }
+
+    .btn {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 13px;
+      font-weight: 800;
+      cursor: pointer;
+      transition: opacity 0.15s, transform 0.15s;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
+    .btn-cyan { background: var(--cyan); color: #061015; }
+    .btn-green { background: var(--green); color: #04130A; }
+    .btn-ghost { background: rgba(255, 255, 255, 0.07); color: var(--text); border: 1px solid var(--border); }
+    .btn-danger { background: rgba(255, 77, 106, 0.16); color: var(--danger); border: 1px solid rgba(255, 77, 106, 0.35); }
+
+    .preview-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+
+    .preview-icon {
+      width: 52px;
+      height: 52px;
+      border-radius: 12px;
+      background: #0B0D10;
+      border: 1px solid var(--border);
+      object-fit: cover;
+    }
+
+    .app-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .app-item {
+      background: #0B0D10;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+
+    .app-item-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .app-item img {
+      width: 42px;
+      height: 42px;
+      border-radius: 10px;
+      object-fit: cover;
+      background: #141820;
+    }
+
+    .checkbox-wrap {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 14px;
+      font-size: 13px;
+      color: var(--gold);
+      cursor: pointer;
+    }
+
+    .checkbox-wrap input { width: auto; }
+
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      right: 20px;
+      background: #141820;
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      padding: 12px 16px;
+      border-radius: 12px;
+      font-size: 13px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.55);
+      display: none;
+      z-index: 90;
+      max-width: 340px;
+    }
+
+    .toast.show { display: block; }
+    .hidden { display: none !important; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="title"><span>PSB</span> Store Admin</div>
+      <div class="row">
+        <a href="./" class="btn btn-ghost" style="text-decoration:none;">View Store</a>
+        <button id="logoutBtn" class="btn btn-danger hidden" type="button">Logout</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="container">
+    <!-- Login View (No Hardcoded Password) -->
+    <section id="loginSection" class="panel login-box">
+      <h2>Protected Admin Access</h2>
+      <p style="font-size:12.5px; color:var(--muted); margin-bottom:14px;">
+        Enter your Vercel <code style="color:var(--cyan);">ADMIN_SECRET</code> to manage live apps.
+      </p>
+      <form id="loginForm">
+        <label for="secretInput">Admin Secret</label>
+        <input id="secretInput" type="password" placeholder="Enter ADMIN_SECRET..." required autocomplete="current-password" />
+        <button id="loginBtn" class="btn btn-cyan" type="submit" style="width:100%; margin-top:12px;">Unlock Dashboard</button>
+      </form>
+    </section>
+
+    <!-- Dashboard View -->
+    <div id="dashboard" class="hidden">
+      <!-- Play Store Auto-Fetch -->
+      <section class="panel">
+        <h2>Google Play Store Auto-Fetch <span style="font-size:11px; color:var(--cyan);">Instant Metadata</span></h2>
+        <div class="row">
+          <input id="playInput" type="text" placeholder="Paste Play Store URL or Package ID (e.g. com.openai.chatgpt)" style="flex:1 1 260px;" />
+          <button id="fetchBtn" class="btn btn-cyan" type="button">Auto-Fetch</button>
+        </div>
+      </section>
+
+      <!-- Publish / Edit Form -->
+      <section class="panel">
+        <h2>
+          <span id="formTitle">Publish New App</span>
+          <button id="resetFormBtn" class="btn btn-ghost" type="button" style="padding:5px 10px; font-size:11.5px;">Clear Form</button>
+        </h2>
+
+        <form id="appForm">
+          <input type="hidden" id="appId" />
+          <div class="preview-row">
+            <img id="iconPreview" class="preview-icon" alt="Icon preview" />
+            <div style="flex:1;">
+              <label for="appIcon">Icon Image URL</label>
+              <input id="appIcon" type="url" placeholder="https://..." />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="appName">App Name *</label>
+              <input id="appName" type="text" required placeholder="e.g. ChatGPT" />
+            </div>
+            <div>
+              <label for="appDeveloper">Developer</label>
+              <input id="appDeveloper" type="text" placeholder="e.g. OpenAI" />
+            </div>
+            <div>
+              <label for="appCategory">Category</label>
+              <input id="appCategory" type="text" placeholder="AI Tools, Productivity, Video..." value="AI Tools" />
+            </div>
+            <div>
+              <label for="appPlatform">Platform</label>
+              <select id="appPlatform">
+                <option value="Android">Android</option>
+                <option value="Web App">Web App</option>
+                <option value="Cross-Platform">Cross-Platform</option>
+                <option value="iOS">iOS</option>
+              </select>
+            </div>
+            <div>
+              <label for="appRating">Rating</label>
+              <input id="appRating" type="text" placeholder="4.8" value="4.8" />
+            </div>
+            <div>
+              <label for="appInstalls">Installs / Users</label>
+              <input id="appInstalls" type="text" placeholder="10M+" value="10K+" />
+            </div>
+            <div>
+              <label for="appBadge">Badge</label>
+              <input id="appBadge" type="text" placeholder="FREE / PRO / AI" value="FREE" />
+            </div>
+            <div>
+              <label for="appDownloadUrl">Download / App Link *</label>
+              <input id="appDownloadUrl" type="url" required placeholder="https://play.google.com/..." />
+            </div>
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label for="appSummary">Short Summary (Shown on Card)</label>
+            <input id="appSummary" type="text" maxlength="220" placeholder="One-line crisp description..." />
+          </div>
+
+          <div style="margin-bottom:12px;">
+            <label for="appDescription">Full Description (Shown in Modal)</label>
+            <textarea id="appDescription" maxlength="1000" placeholder="Features, use-cases, highlights..."></textarea>
+          </div>
+
+          <div style="margin-bottom:8px;">
+            <label for="appScreenshots">Screenshot URLs (Comma-separated, optional)</label>
+            <input id="appScreenshots" type="text" placeholder="https://img1..., https://img2..." />
+          </div>
+
+          <label class="checkbox-wrap">
+            <input id="appFeatured" type="checkbox" />
+            Mark as Featured App
+          </label>
+
+          <button id="publishBtn" class="btn btn-green" type="submit">Publish to Live GitHub Store</button>
+        </form>
+      </section>
+
+      <!-- Live Apps List -->
+      <section class="panel">
+        <h2>Live GitHub Apps (<span id="liveCount">0</span>)</h2>
+        <div id="liveAppsList" class="app-list"></div>
+      </section>
+    </div>
+  </main>
+
+  <div id="toast" class="toast"></div>
+
+  <script>
+    const STORAGE_KEY = 'psb_admin_secret';
+    let liveApps = [];
+
+    const loginSection = document.getElementById('loginSection');
+    const dashboard = document.getElementById('dashboard');
+    const logoutBtn = document.getElementById('logoutBtn');
+    const toastEl = document.getElementById('toast');
+
+    function getSecret() {
+      return sessionStorage.getItem(STORAGE_KEY) || '';
+    }
+
+    function showToast(msg, isError = false) {
+      toastEl.textContent = msg;
+      toastEl.style.borderColor = isError ? 'var(--danger)' : 'var(--cyan)';
+      toastEl.classList.add('show');
+      clearTimeout(toastEl._timer);
+      toastEl._timer = setTimeout(() => toastEl.classList.remove('show'), 3600);
+    }
+
+    function esc(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;');
+    }
+
+    async function apiCall(endpoint, payload, secretOverride) {
+      const resp = await fetch(endpoint, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          'x-admin-secret': secretOverride || getSecret()
+        },
+        body: JSON.stringify(payload)
+      });
+      const data = await resp.json().catch(() => ({}));
+      if (!resp.ok) throw new Error(data.error || `Request failed (${resp.status})`);
+      return data;
+    }
+
+    function renderLiveApps() {
+      document.getElementById('liveCount').textContent = liveApps.length;
+      const listEl = document.getElementById('liveAppsList');
+      if (!liveApps.length) {
+        listEl.innerHTML = '<p style="color:var(--muted); font-size:13px;">No apps published yet.</p>';
+        return;
+      }
+
+      listEl.innerHTML = liveApps.map((app) => `
+        <div class="app-item">
+          <div class="app-item-left">
+            ${app.icon ? `<img src="${esc(app.icon)}" alt="" />` : ''}
+            <div>
+              <div style="font-weight:700; font-size:14px;">${esc(app.name)} ${app.featured ? '<span style="color:var(--cyan); font-size:11px;">★ FEATURED</span>' : ''}</div>
+              <div style="font-size:12px; color:var(--muted);">${esc(app.category)} &middot; ${esc(app.platform)} &middot; &#9733; ${esc(app.rating)}</div>
+            </div>
+          </div>
+          <div class="row">
+            <button class="btn btn-ghost" type="button" onclick="editApp('${esc(app.id)}')">Edit</button>
+            <button class="btn btn-danger" type="button" onclick="deleteApp('${esc(app.id)}', '${esc(app.name)}')">Delete</button>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    function resetForm() {
+      document.getElementById('appForm').reset();
+      document.getElementById('appId').value = '';
+      document.getElementById('iconPreview').removeAttribute('src');
+      document.getElementById('formTitle').textContent = 'Publish New App';
+    }
+
+    function fillForm(app) {
+      document.getElementById('appId').value = app.id || '';
+      document.getElementById('appName').value = app.name || '';
+      document.getElementById('appDeveloper').value = app.developer || '';
+      document.getElementById('appCategory').value = app.category || 'AI Tools';
+      document.getElementById('appPlatform').value = app.platform || 'Android';
+      document.getElementById('appRating').value = app.rating || '4.8';
+      document.getElementById('appInstalls').value = app.installs || '10K+';
+      document.getElementById('appBadge').value = app.badge || 'FREE';
+      document.getElementById('appDownloadUrl').value = app.downloadUrl || '';
+      document.getElementById('appIcon').value = app.icon || '';
+      document.getElementById('appSummary').value = app.summary || '';
+      document.getElementById('appDescription').value = app.description || '';
+      document.getElementById('appScreenshots').value = Array.isArray(app.screenshots) ? app.screenshots.join(', ') : '';
+      document.getElementById('appFeatured').checked = Boolean(app.featured);
+      if (app.icon) document.getElementById('iconPreview').src = app.icon;
+      else document.getElementById('iconPreview').removeAttribute('src');
+    }
+
+    window.editApp = function (id) {
+      const app = liveApps.find((a) => a.id === id);
+      if (!app) return;
+      fillForm(app);
+      document.getElementById('formTitle').textContent = `Editing: ${app.name}`;
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    };
+
+    window.deleteApp = async function (id, name) {
+      if (!confirm(`Delete "${name}" from live GitHub store?`)) return;
+      try {
+        const res = await apiCall('/api/save-app', { action: 'delete', id });
+        liveApps = res.apps || [];
+        renderLiveApps();
+        showToast('Deleted & synced to GitHub. Vercel updates in ~20s.');
+      } catch (err) {
+        showToast(err.message, true);
+      }
+    };
+
+    async function unlock(secret) {
+      const res = await apiCall('/api/save-app', { action: 'verify' }, secret);
+      sessionStorage.setItem(STORAGE_KEY, secret);
+      liveApps = res.apps || [];
+      loginSection.classList.add('hidden');
+      dashboard.classList.remove('hidden');
+      logoutBtn.classList.remove('hidden');
+      renderLiveApps();
+    }
+
+    document.getElementById('loginForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('loginBtn');
+      const secret = document.getElementById('secretInput').value.trim();
+      btn.disabled = true;
+      btn.textContent = 'Verifying...';
+      try {
+        await unlock(secret);
+        showToast('Admin authenticated');
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Unlock Dashboard';
+      }
+    });
+
+    logoutBtn.addEventListener('click', () => {
+      sessionStorage.removeItem(STORAGE_KEY);
+      location.reload();
+    });
+
+    document.getElementById('resetFormBtn').addEventListener('click', resetForm);
+
+    document.getElementById('appIcon').addEventListener('input', (e) => {
+      const val = e.target.value.trim();
+      if (val) document.getElementById('iconPreview').src = val;
+      else document.getElementById('iconPreview').removeAttribute('src');
+    });
+
+    document.getElementById('fetchBtn').addEventListener('click', async () => {
+      const input = document.getElementById('playInput').value.trim();
+      if (!input) return showToast('Enter a Play Store URL or Package ID', true);
+      const btn = document.getElementById('fetchBtn');
+      btn.disabled = true;
+      btn.textContent = 'Fetching...';
+      try {
+        const res = await apiCall('/api/fetch-playstore', { input });
+        fillForm(res.app);
+        document.getElementById('formTitle').textContent = `Ready to Publish: ${res.app.name}`;
+        showToast('Play Store metadata loaded!');
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Auto-Fetch';
+      }
+    });
+
+    document.getElementById('appForm').addEventListener('submit', async (e) => {
+      e.preventDefault();
+      const btn = document.getElementById('publishBtn');
+      btn.disabled = true;
+      btn.textContent = 'Syncing to GitHub...';
+
+      const screenshots = document.getElementById('appScreenshots').value
+        .split(',')
+        .map((s) => s.trim())
+        .filter(Boolean);
+
+      const app = {
+        id: document.getElementById('appId').value.trim(),
+        name: document.getElementById('appName').value.trim(),
+        developer: document.getElementById('appDeveloper').value.trim(),
+        category: document.getElementById('appCategory').value.trim(),
+        platform: document.getElementById('appPlatform').value,
+        rating: document.getElementById('appRating').value.trim(),
+        installs: document.getElementById('appInstalls').value.trim(),
+        badge: document.getElementById('appBadge').value.trim(),
+        downloadUrl: document.getElementById('appDownloadUrl').value.trim(),
+        icon: document.getElementById('appIcon').value.trim(),
+        summary: document.getElementById('appSummary').value.trim(),
+        description: document.getElementById('appDescription').value.trim(),
+        screenshots,
+        featured: document.getElementById('appFeatured').checked
+      };
+
+      try {
+        const res = await apiCall('/api/save-app', { action: 'publish', app });
+        liveApps = res.apps || [];
+        renderLiveApps();
+        resetForm();
+        showToast('Published to GitHub! Live store updates in ~20s.');
+      } catch (err) {
+        showToast(err.message, true);
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Publish to Live GitHub Store';
+      }
+    });
+
+    // Auto-unlock if already logged in this tab
+    if (getSecret()) {
+      unlock(getSecret()).catch(() => sessionStorage.removeItem(STORAGE_KEY));
+    }
+  </script>
+</body>
+</html>
