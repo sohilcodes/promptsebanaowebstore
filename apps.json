@@ -1,1 +1,25 @@
-[]
+[
+  {
+    "id": "com.krafton.bgmilite",
+    "name": "BGMI Air",
+    "developer": "KRAFTON, Inc.",
+    "category": "Action",
+    "rating": "4.6",
+    "installs": "10,000,000+",
+    "price": "Free",
+    "badge": "FREE",
+    "platform": "Android",
+    "featured": false,
+    "icon": "https://play-lh.googleusercontent.com/N8N54McPfKIM_HnLpSw3T2i0mri7WNxqJQRy58Q1KiIzG_n9JvGZgsE4eCfPWVL1nBF0x0AV5-gqV2v-83n7iI8",
+    "summary": "You asked, we listened. BGMI Air, the lighter battle royale.",
+    "description": "Looking for free shooting games that go easy on your storage? BGMI Air is the lighter battle royale from Battlegrounds Mobile India. This online multiplayer shooting game starts with a small first download and takes less storage, so you reach your first match sooner.\n\nA lighter way to play BGMI\nBGMI Air keeps the quality of BGMI and trims the weight. This action game puts less load on your phone and is built to run well on more devices, so every gunfight stays smooth.\n\nStraight into the battlegrounds\nThe initial download is less than 1 GB. Classic Erangel and the core systems for the main game flow are included, so you can open the game and drop into your first battle royale match right away",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/pcsb/AEecphbLV20CXCevNCY3wgRpUTYRmwrzXCYjII2tTR_0RDySgP3mXvGhQBpFBAP2BPkimXZTizsjL0euuSxhIFTFz249qaZ6Nw",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZWYwPfhZ92fNA34CfeyB_GHd5EGpvAJ1Iiz9Y04W9o3b7hI-XVtzPk1nbd5hOXc4hGpg6rxl0EXyrgOPf-pjCjwV2bbh8",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphbPddMwyLh_48DO-mXUJ1-NZsXZTBpG0U-qnDZj3kbnADr-mHjaAaVVbmB8iAuIBFq9N1GcYgCImkHNxmzM4mJCcD9Dqu8",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphbPCy3GrDfMmTLe98UvVL3dGv0KX6qyeLcTh7Ml3pE78oCFNRg_1ktWOAFuBRYZhS8NHVTx1O0ROe8xZAtYs9WxvJ5BRq4"
+    ],
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.krafton.bgmilite&hl=en&gl=in",
+    "updatedAt": "2026-12-29T11:49:04.416Z"
+  }
+]
