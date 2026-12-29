@@ -1,0 +1,9 @@
+{
+  "name": "promptsebanaoaistore",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Prompt Se Banao Web Store - Mobile-first AI App Store powered by GitHub + Vercel",
+  "dependencies": {
+    "google-play-scraper": "^9.1.1"
+  }
+}
