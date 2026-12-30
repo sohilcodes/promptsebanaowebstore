@@ -1,5 +1,28 @@
 [
   {
+    "id": "com.grofers.customerapp",
+    "name": "Blinkit: Groceries & more",
+    "developer": "Blinkit",
+    "category": "Food & Drink",
+    "rating": "4.6",
+    "installs": "100,000,000+",
+    "price": "Free",
+    "badge": "FREE",
+    "platform": "Android",
+    "featured": true,
+    "icon": "https://play-lh.googleusercontent.com/dY1ryTjOaVsnslxvNamNvSBulmDUkvW5f5FJ_HDApMfecSOIxjCafpNAv4LTG8TJVyp0XR9tAAaRI4K77Eiqfg",
+    "summary": "Get fruits, vegetables, groceries, electronics &amp; more delivered at your doorstep",
+    "description": "Blinkit is India’s last minute app. Trusted by millions, it is your everyday online grocery shopping app that home-delivers 30,000+ products & groceries. Buy milk products, fresh fruits & vegetables, daily grocery, kitchen, home & office items by shopping for them online on Blinkit. Enjoy easy and smooth app experience with doorstep delivery.\n\n ✅ Fresh fruits & vegetables\n ✅ Milk, curd, bread, butter, eggs, cheese, paneer\n ✅ Snacks, biscuits, chips, ice cream, chocolates\n ✅ Cold drinks, ice, bottle opener\n ✅ Atta, rice, dal, oil, masalas, noodles\n ✅ Personal care, detergent, cleaning supplies\n ✅ Diapers & baby care\n ✅ Pet food\n ✅ Bulbs, batteries, mobile chargers\n ✅ Emergency medicines, ther",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/4eJBU6EoSIDTkir7tZPVnLgGX_QwkjCJ_aLOV3OHPqYiW6j7LM1iw-VUJvFlS2PLVIzlZUgUz_R9RrpZKrHuGg",
+      "https://play-lh.googleusercontent.com/ZtNIJU9_2H9g25go6mngl2U824pqIimadU7ZCxRS4OFx_0uDZLDdCLG-ZkSwvrDlmGfwcYdSKeROuX01m-yqMA",
+      "https://play-lh.googleusercontent.com/URvwvHYUgldGUpy6NCtccOxboqk7toSAfcSh-Thd8eCoCPCWl4ZuMZNHEtTJ2rlU7ACGxaiu8dBgUajC-hLYpg",
+      "https://play-lh.googleusercontent.com/4BVNkwrY81dF9b0dLxctp1-zPRR-D_mZbfShIZYa4oM4W9N0sjtMzrgwiDeQtuUOE7cEBk10-kM8QPNT1SsCBPg"
+    ],
+    "downloadUrl": "https://play.google.com/store/apps/details?id=com.grofers.customerapp&hl=en&gl=in",
+    "updatedAt": "2026-12-30T07:03:18.069Z"
+  },
+  {
     "id": "com.krafton.bgmilite",
     "name": "BGMI Air",
     "developer": "KRAFTON, Inc.",
