@@ -1,5 +1,28 @@
 [
   {
+    "id": "in.dmart",
+    "name": "DMart Ready Online Grocery App",
+    "developer": "Avenue E-Commerce Ltd.",
+    "category": "Shopping",
+    "rating": "4.7",
+    "installs": "10,000,000+",
+    "price": "Free",
+    "badge": "FREE",
+    "platform": "Android",
+    "featured": false,
+    "icon": "https://play-lh.googleusercontent.com/pWAHM-8Qq1ddjik0AHFD4BLG1yBHb7irh2p6Nh_KgmSy_rLqtOrROtDnH_s5AduzHa2zQPOD_tCR8rS7DvtD6A",
+    "summary": "Online grocery shopping app offering low prices every day.",
+    "description": "Your favourite grocery brand, DMart is online as DMart Ready. Order groceries, staples and buy daily household essentials that you find in a DMart store, right here. \n\nWe currently serve the cities of Mumbai, Navi Mumbai, Thane, Pune, Pimpri Chinchwad, Nagpur, Bengaluru, Hyderabad, Visakhapatnam, Ahmedabad, Vadodara, Indore and Bhopal in India.\n\nWe are the most-loved online grocery shopping app offering low prices every day. Get the convenience of home delivery and pick-up point delivery. Install our app now and enjoy Daily Discounts. Daily Savings. \n\n* OUR OFFERINGS\n- Groceries \nYou can easily order groceries and staples, including DMart Grocery on our app at low prices. From flours, rice,",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/lvoyMz7qFAOMvXSzz2YQ9XcNIqhX3jrjn8P77QxL6p0QWFWUKxWm6Hhr2wsOzuEDZLOU689fDPlF2yolnGm0Eg",
+      "https://play-lh.googleusercontent.com/WiXbj9E8K2lzp7IcxSOqkXCj5tv19WVPIrZ0zotzpEJTUf1rgb8BJMdFGBT-F0oEQxqXePcW5B-JEHJpC4OzDA",
+      "https://play-lh.googleusercontent.com/LMGtJrtH7-Bc1JogVGvHeYw0Ks_KHcAjs4DozNsdaP_NCetM6G_6bt0fFwmDmNhMwUkSr2zxauBe-1sfLgUy1VA",
+      "https://play-lh.googleusercontent.com/od860MnRVitRpOeN0QWnoPZDFTm0qhEPSRkrJXE7iADSCAusc1byO3PPGWveJXUCbPHbjaeTyU8YPpwFIpq97g"
+    ],
+    "downloadUrl": "https://play.google.com/store/apps/details?id=in.dmart&hl=en&gl=in",
+    "updatedAt": "2026-12-30T07:04:30.507Z"
+  },
+  {
     "id": "indwin.c3.shareapp",
     "name": "slice: UPI credit card & bank",
     "developer": "slice small finance bank",
