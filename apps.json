@@ -1,5 +1,28 @@
 [
   {
+    "id": "indwin.c3.shareapp",
+    "name": "slice: UPI credit card & bank",
+    "developer": "slice small finance bank",
+    "category": "Finance",
+    "rating": "4.6",
+    "installs": "10,000,000+",
+    "price": "Free",
+    "badge": "FREE",
+    "platform": "Android",
+    "featured": false,
+    "icon": "https://play-lh.googleusercontent.com/WfVXB0bKHlMXCdaed1pcALPt8spjVgMs13EEvlus6ZJHH4xeiUaqHiHYopc5jZXqy8DLdjU0TU3S7loqisQjVw",
+    "summary": "UPI credit card, daily interest on savings at 100% RBI repo rate, and more",
+    "description": "Banking that works for you. Open a zero-balance digital savings account, earn daily interest at 100% of the RBI repo rate, get FD rates up to 7.75%, and access instant personal loans up to ₹5 lakhs in a few taps. Plus, enjoy fast UPI payments, automated bill payments, and real-time spend tracking with complete security.\n\nDigital savings account with daily interest\n✔️ Open a savings account online instantly with zero paperwork.\n✔️ Earn interest daily credited automatically to your account.\n✔️ Get 100% of the RBI repo rate on your balance, whether ₹10 or ₹10 lakh.\n✔️ No minimum balance required for complete flexibility.\n\n\nFixed deposits (FDs) with up to 7.75% returns\n✔️ Secure high FD interest",
+    "screenshots": [
+      "https://play-lh.googleusercontent.com/La_u41miiR-xcRs7DSJcKHHG1bUFESFSuPC7ut1jon5o6BfNHjzEYtxkzdUo2gwDAb0JD1r_tfjOfpWir6Iz0Q",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphaBVOtrbGxfixd2eqKg90FBQ2nwRIWOQgRapzX8O5h9PXnV4plfXWQXHe8EyxeDuqcyXLcIqaNw5-aqEbjUurPLSg83HA0",
+      "https://play-lh.googleusercontent.com/Cto5FHZ2CWWHXYWXDk9iwP6zzn7Kkz5Cy_ImUeSFe3Ea9_t-Gmp_jdL01raYQCWqC8JC45QDgae_IzAGV__JKA",
+      "https://play-lh.googleusercontent.com/pcsb/AEecphZFnEfjogTR0_k4cTMTFL83J2aDiytmo1cYMgqoOi5YVhwZ28DHb404sjlPGVc9Ai7_bLzMR6_tbSRWN6C0pDhu2lCFUA"
+    ],
+    "downloadUrl": "https://play.google.com/store/apps/details?id=indwin.c3.shareapp&hl=en&gl=in",
+    "updatedAt": "2026-12-30T07:04:13.509Z"
+  },
+  {
     "id": "com.grofers.customerapp",
     "name": "Blinkit: Groceries & more",
     "developer": "Blinkit",
